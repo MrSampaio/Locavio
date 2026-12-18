@@ -41,7 +41,14 @@
       }
     },
     "·" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        }
+      }
     },
     "* Campo obrigatório" : {
       "localizations" : {
@@ -1795,6 +1802,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You are solely responsible for keeping your mobile device and access to the App secure. The Service Provider expressly advises you not to jailbreak or root your mobile device. These actions remove software restrictions imposed by the operating system and may compromise the device's local encryption. This may result in irreversible corruption of authentication keys and improper exposure of stored contractual and financial data to malicious actors, releasing Locavio from any liability for cybersecurity incidents arising from these practices."
+          }
+        }
+      }
+    },
+    "E-mail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
           }
         }
       }
