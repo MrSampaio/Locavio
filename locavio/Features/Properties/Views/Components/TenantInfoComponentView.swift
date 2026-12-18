@@ -25,26 +25,60 @@ struct TenantSectionView: View {
     
     private var tenantCard: some View {
         
-        VStack(alignment: .leading, spacing: 4) {
+        VStack {
             if viewModel.hasTenant {
-                if let name = viewModel.tenantName {
-                    Text(name)
-                        .font(.title3)
-                        .foregroundStyle(.primary)
+                HStack {
+                    Text("Nome")
+                    
+                    Spacer()
+                    
+                    if let name = viewModel.tenantName {
+                        Text(name)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 
-                if let email = viewModel.tenantEmail {
-                    Text(email)
-                        .foregroundStyle(.secondary)
+                Divider()
+                
+                HStack {
+                    Text("E-mail")
+                    
+                    Spacer()
+                    
+                    if let email = viewModel.tenantEmail {
+                        Text(email)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 
-                if let cpf = viewModel.tenantCPF {
-                    Text(cpf)
-                        .foregroundStyle(.secondary)
+                Divider()
+                
+                HStack {
+                    Text("CPF")
+                    
+                    Spacer()
+                    
+                    if let cpf = viewModel.tenantCPF {
+                        Text(cpf)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                
+                Divider()
+                
+                HStack {
+                    Text("Telefone")
+                    
+                    Spacer()
+                    
+                    if let phoneNumber = viewModel.tenantPhone {
+                        Text(phoneNumber)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             } else {
                 Text(viewModel.noTenantText)
-                    .font(.title3)
+                    .font(.headline)
                     .foregroundStyle(.secondary)
             }
         }
