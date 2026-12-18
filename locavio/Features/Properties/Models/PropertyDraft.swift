@@ -27,7 +27,7 @@ enum PropertyFieldType {
     var id: Self { self }
 }
 
-struct PropertyDraft {
+struct PropertyDraft: Equatable {
     var image: Data? = nil
     var name = ""
     var area = ""
