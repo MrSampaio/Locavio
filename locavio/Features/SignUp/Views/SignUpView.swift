@@ -10,7 +10,13 @@ import SwiftData
 
 struct SignUpView: View {
     
+    private enum Field: Hashable {
+        case name
+        case document
+    }
+    
     @State private var signUpViewModel = SignUpViewModel()
+    @FocusState private var focusedField: Field?
     
     @Environment(\.modelContext) private var context
     @Environment(AppleAuthManager.self) private var authManager
@@ -37,6 +43,7 @@ struct SignUpView: View {
                 TextField("Seu nome completo", text: $signUpViewModel.fullName)
                     .textContentType(.name)
                     .textInputAutocapitalization(.words)
+                    .focused($focusedField, equals: .name)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -60,6 +67,7 @@ struct SignUpView: View {
                     .padding(.horizontal, 50)
                 
                 DocumentTextField(text: $signUpViewModel.documentNumber, documentType: signUpViewModel.selectedDocumentType)
+                    .focused($focusedField, equals: .document)
             }
             .padding(16)
             .background(Color(.bgForm))
@@ -108,38 +116,37 @@ struct SignUpView: View {
     
     
     var body: some View {
-        ZStack {
+        ScrollView {
+            VStack(alignment: .center, spacing: 24) {
+                titleSection
+                documentSection
+            }
+            .padding(.top, focusedField == nil ? 100 : 16)
+            .animation(.easeInOut(duration: 0.25), value: focusedField)
+            .padding(.bottom, 24)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollIndicators(.hidden)
+        .scrollDismissesKeyboard(.interactively)
+        .background {
             Color(UIColor.appBg)
                 .ignoresSafeArea()
-            
-            
-            
-            ScrollView(){
-                
-                VStack(alignment: .center, spacing: 24) {
-                    
-                    Spacer(minLength: CGFloat(100))
-                    
-                    titleSection
-                    documentSection
-                }
-                .background(Color(.appBg))
-            }
-            .scrollIndicators(.hidden)
-            
         }
         .dismissKeyboardOnTap()
-        .alert("Erro no Cadastro", isPresented: $signUpViewModel.showAlert) {
+        .alert(
+            "Erro no Cadastro",
+            isPresented: $signUpViewModel.showAlert
+        ) {
             Button("Entendi", role: .cancel) { }
         } message: {
             Text(signUpViewModel.alertMessage)
         }
         .task {
-            // descobre se precisa pedir o nome (a Apple só envia na primeira autorização)
-            signUpViewModel.loadOwner(context: context, authManager: authManager)
+            signUpViewModel.loadOwner(
+                context: context,
+                authManager: authManager
+            )
         }
-        .ignoresSafeArea(.keyboard)
-
     }
 }
 
