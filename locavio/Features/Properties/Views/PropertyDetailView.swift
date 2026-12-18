@@ -116,12 +116,14 @@ struct PropertyDetailView: View {
             
             TenantSectionView(viewModel: viewModel)
             
-            section(viewModel.contractSectionTitle) {
-                ViewContractComponent(
-                    contractName: viewModel.contractDisplayName,
-                    attachmentDate: viewModel.contractAttachmentDate,
-                    action: { contractPreviewURL = viewModel.makeContractPreviewURL() }
-                )
+            if viewModel.hasTenant {
+                section(viewModel.contractSectionTitle) {
+                    ViewContractComponent(
+                        contractName: viewModel.contractDisplayName,
+                        attachmentDate: viewModel.contractAttachmentDate,
+                        action: { contractPreviewURL = viewModel.makeContractPreviewURL() }
+                    )
+                }
             }
             
             section(viewModel.requestsSectionTitle) {
