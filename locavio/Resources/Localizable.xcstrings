@@ -4724,6 +4724,16 @@
         }
       }
     },
+    "Você tem certeza que deseja remover o contrato?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you sure you want to remove the contract?"
+          }
+        }
+      }
+    },
     "Você tem o direito de excluir ou solicitar que nós o ajudemos a excluir os Dados Pessoais que coletamos \nsobre Você." : {
       "localizations" : {
         "en" : {
