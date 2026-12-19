@@ -11,25 +11,22 @@ import UniformTypeIdentifiers
 
 ///Trabalha em cima do `contractDraft` do view model.
 struct PropertyContractSection: View {
-
+    
     @Environment(PropertiesViewModel.self) private var viewModel
-
+    
     @State private var isImporting = false
     @State private var previewURL: URL?
-    @State private var tenantExist: Bool = false
-
+    
     var onError: (Error) -> Void
     
-    private func verifyTenantExist() -> Void {
+    private var tenantExist: Bool {
         let propertyDraft = viewModel.propertyDraft
         
-        if propertyDraft.tenantCPF.isEmpty || propertyDraft.tenantName.isEmpty || propertyDraft.tenantPhone.isEmpty {
-            tenantExist = false
-        } else {
-            tenantExist = true
-        }
+        return !propertyDraft.tenantCPF.isEmpty &&
+        !propertyDraft.tenantName.isEmpty &&
+        !propertyDraft.tenantPhone.isEmpty
     }
-
+    
     var body: some View {
         Section("Contrato") {
             if tenantExist {
@@ -68,9 +65,6 @@ struct PropertyContractSection: View {
                         .foregroundStyle(.secondary)
                 }
             }
-        }
-        .onChange(of: viewModel.propertyDraft) {
-            verifyTenantExist()
         }
     }
 }
