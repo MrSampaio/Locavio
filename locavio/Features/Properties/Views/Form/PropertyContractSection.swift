@@ -16,6 +16,7 @@ struct PropertyContractSection: View {
     
     @State private var isImporting = false
     @State private var previewURL: URL?
+    @State private var showAlert = false
     
     var onError: (Error) -> Void
     
@@ -36,7 +37,7 @@ struct PropertyContractSection: View {
                         if viewModel.contractDraft == nil {
                             isImporting = true
                         } else {
-                            viewModel.removeContractDraft()
+                            showAlert = true
                         }
                     } onOpen: {
                         previewURL = viewModel.makeContractPreviewURL()
@@ -54,6 +55,15 @@ struct PropertyContractSection: View {
                         }
                     }
                     .quickLookPreview($previewURL)
+                    .alert("Atenção!", isPresented: $showAlert) {
+                        Button("Cancelar", role: .cancel) {}
+                        
+                        Button("Remover", role: .destructive) {
+                            viewModel.removeContractDraft()
+                        }
+                    } message: {
+                        Text("Você tem certeza que deseja remover o contrato?")
+                    }
             } else {
                 HStack(spacing: 10) {
                     
