@@ -57,7 +57,6 @@ struct PropertiesView: View {
                 content
             }
             .animation(.default, value: isSyncing)
-            .ignoresSafeArea(.keyboard)
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 AppToolbar(

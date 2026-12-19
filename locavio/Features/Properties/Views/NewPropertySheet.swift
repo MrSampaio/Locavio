@@ -44,7 +44,6 @@ struct NewPropertySheet: View {
                 PropertyTenantSection()
                 PropertyContractSection(onError: show)
             }
-            .ignoresSafeArea(.keyboard)
             .scrollDismissesKeyboard(.interactively)
             .dismissKeyboardOnTap()
             .alert("Atenção!", isPresented: $showErrorAlert) {

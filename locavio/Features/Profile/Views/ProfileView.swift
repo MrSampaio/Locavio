@@ -56,7 +56,6 @@ struct ProfileView: View {
                 legalSection
                 buttonsSection
             }
-            .ignoresSafeArea(.keyboard)
             .onTapGesture {
                 #if canImport(UIKit)
                     hideKeyboard()

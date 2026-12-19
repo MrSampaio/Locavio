@@ -75,7 +75,6 @@ struct EditProfileSheet: View {
             } message: {
                 Text(viewModel.errorMessage)
             }
-            .ignoresSafeArea(.keyboard)
             .dismissKeyboardOnTap()
 
         }
