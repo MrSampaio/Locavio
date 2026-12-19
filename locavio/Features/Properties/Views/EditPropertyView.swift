@@ -38,7 +38,6 @@ struct EditPropertyView: View {
         }
         .scrollContentBackground(.hidden)
         .background(Color(colorScheme == .dark ? .tertiarySystemBackground : .appBg).ignoresSafeArea())
-        .ignoresSafeArea(.keyboard)
         .dismissKeyboardOnTap()
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("Editar Imóvel")
